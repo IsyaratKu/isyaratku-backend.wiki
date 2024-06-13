@@ -5,7 +5,7 @@ Welcome to the IsyaratKu-Backend wiki! Here you will find all the documentation 
 ## List of contents
 
 1. [API Documentation](https://github.com/IsyaratKu/isyaratku-backend/wiki/API-Documentation)
-2. [Deployment & Infrastructure](https://github.com/IsyaratKu/isyaratku-backend/wiki/Deployment-and-Infrastructure-Documentation)
+2. [Infrastructure & Deployment](https://github.com/IsyaratKu/isyaratku-backend/wiki/Deployment-and-Infrastructure-Documentation)
 
 ---
 
