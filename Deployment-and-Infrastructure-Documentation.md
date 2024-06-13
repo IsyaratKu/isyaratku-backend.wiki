@@ -1,1 +1,1 @@
-# IsyaratKu Deployment and Infrastructure Documentation
+# IsyaratKu Infrastructure and Deployment Documentation
