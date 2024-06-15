@@ -2,7 +2,7 @@
 
 This Wiki page provides detailed information about the IsyaratKu API Documentation. It includes descriptions of the available services and endpoints. Each endpoint is carefully explained to make integration easy. You will find request and response examples to help you through the implementation process. Use this guide to understand how to interact with the IsyaratKu API.
 
-## API Documentation
+## Auth Service
 The Authentication Service handles helps users sign up, log in, log out, reset passwords, and manage their profiles. It keeps everything secure and allows users to verify their email, change their username and email, and update their profile photo.
 
 ### Register
@@ -88,7 +88,7 @@ Used for logs out the currently logged-in user.
 
 * Endpoint: `/auth/logout`
 * Method: `POST`
-* Request Body:
+* Request Header:
 ```js
 {
     `Authorization: Bearer <token>`
@@ -191,7 +191,7 @@ Used for retrieves information about the currently logged-in user.
           "error": "User not found"
       }
       ```
-    - **500 Internal Server Error**:  An error occurred while retrieving user information.
+    - **500 Internal Server Error**: An error occurred while retrieving user information.
       ```
       {
           "error": " An error occurred while retrieving user information"
@@ -199,31 +199,36 @@ Used for retrieves information about the currently logged-in user.
       ```
 
 ### Change Username
-Used for changes the username of the currently logged-in user..
+Used for changes the username of the currently logged-in user.
 
 * Endpoint: `/auth/change-username`
 * Method: `PUT`
 * Request Body:
 ```js
 {
-    `Authorization: Bearer <token>`
+    "oldUsername": "...",
+    "newUsername": "..."
 }
 ```
 * Response:
-    - **200 OK**: Returns user information.
+    - **200 OK**: Username updated successfully.
       ```
       {
-          "user": {
-            "createdAt": {
-               "_seconds": ...,
-               "_nanoseconds": ...
-            },
-          "username": "...",
-          "email": "...",
-          "url_photo": "https://storage.googleapis.com/...jpeg",
-          "asl_score": ...,
-          "bisindo_score": ...
-         }
+          "message": "Username updated successfully"
+      }
+      ```
+    - **400 Bad Request**: Old username does not match.
+
+      ```
+      {
+          "error": "Old username does not match"
+      }
+      ```
+    - **400 Bad Request**: New username is the same as the old one.
+
+      ```
+      {
+          "error": "New username is the same as the old one"
       }
       ```
     - **401 Unauthorized**: No user logged in.
@@ -233,16 +238,149 @@ Used for changes the username of the currently logged-in user..
           "error": "No user logged in"
       }
       ```
-    - **404 Not Found**: User not found.
+    - **422 Unprocessable Entity**: Invalid request.
 
       ```
       {
-          "error": "User not found"
+          "error": "Invalid request"
       }
       ```
-    - **500 Internal Server Error**:  An error occurred while retrieving user information.
+    - **500 Internal Server Error**: Internal Server Error.
       ```
       {
-          "error": " An error occurred while retrieving user information"
+          "error": "Internal Server Error"
+      }
+      ```
+
+### Change Email
+Used for changes the email of the currently logged-in user.
+
+* Endpoint: `/auth/change-email`
+* Method: `PUT`
+* Request Body:
+```js
+{
+    "oldEmail": "...@example.com",
+    "newEmail": "...@example.com"
+}
+```
+* Response:
+    - **200 OK**: Returns user information.
+      ```
+      {
+          "message": "Email updated successfully!"
+      }
+      ```
+    - **400 Bad Request**: Old email does not match.
+
+      ```
+      {
+          "error": "Old email does not match"
+      }
+      ```
+    - **400 Bad Request**: New email is the same as the old one.
+
+      ```
+      {
+          "error": "New email is the same as the old one"
+      }
+      ```
+    - **401 Unauthorized**: No user logged in.
+
+      ```
+      {
+          "error": "No user logged in"
+      }
+      ```
+    - **422 Unprocessable Entity**: Invalid request.
+
+      ```
+      {
+          "error": "Invalid request"
+      }
+      ```
+    - **500 Internal Server Error**: Internal Server Error.
+      ```
+      {
+          "error": "Internal Server Error"
+      }
+      ```
+
+### Change Photo Profile
+Used for changes the profile photo of the currently logged-in user.
+
+* Endpoint: `/auth/change-email`
+* Method: `PUT`
+* Request Body:
+Multipart `from-data` with `key='newPhoto'`
+* Response:
+    - **200 OK**: Photo profile updated successfully.
+      ```
+      {
+          "message": "Photo profile updated successfully",
+          "url_photo": "https://storage.googleapis.com/....jpeg"
+      }
+      ```
+    - **401 Unauthorized**: No user logged in.
+
+      ```
+      {
+          "error": "No user logged in"
+      }
+      ```
+    - **422 Unprocessable Entity**: Invalid request.
+
+      ```
+      {
+          "error": "Invalid request"
+      }
+      ```
+    - **500 Internal Server Error**: Internal Server Error.
+      ```
+      {
+          "error": "Internal Server Error"
+      }
+      ```
+
+## Challenge Service
+The Challenge Service provides various functionalities related to language learning challenges. It helps users get random ASL and Bisindo sentences, view leaderboards, and update their scores. It ensures users can easily participate in challenges and track their progress.
+
+### Get Random ASL Service
+Used for retrieves a random ASL sentence and its associated score.
+
+* Endpoint: `/challenge/random-asl-sentence`
+* Method: `GET`
+* Response: 
+    - **200 OK**: Returns a random ASL sentence and score.
+      ```
+      {
+          "sentence": "...",
+          "score": ...
+      }
+      ```
+    - **500 Internal Server Error**: Internal Server Error.
+      ```
+      {
+          "error": "Internal Server Error"
+      }
+      ```
+
+### Get Random Bisindo Service
+Used for retrieves a random Bisindo sentence and its associated score.
+
+* Endpoint: `/challenge/random-bisindo-sentence`
+* Method: `GET`
+* Response: 
+    - **200 OK**: Returns a random Bisindo sentence and score.
+      ```
+      {
+          "sentence": "...",
+          "score": ...
+      }
+      ```
+    - **500 Internal Server Error**: Internal Server Error.
+      ```
+      {
+          "error": "Internal Server Error"
       }
       ```
