@@ -384,3 +384,153 @@ Used for retrieves a random Bisindo sentence and its associated score.
           "error": "Internal Server Error"
       }
       ```
+
+### Get ASL Leaderboard
+Used for retrieves the ASL leaderboard.
+
+* Endpoint: `/challenge/leaderboard-asl`
+* Method: `GET`
+* Request Header:
+```js
+{
+    `Authorization: Bearer <token>`
+}
+```
+* Response: 
+    - **200 OK**: Returns the ASL leaderboard.
+      ```
+      {
+          "users": [
+             {
+                "username": "...",
+                "asl_score": ...,
+                "url_photo": "https://storage.googleapis.com/....jpg"
+             },
+          ]
+      }
+      ```
+    - **500 Internal Server Error**: Internal Server Error.
+      ```
+      {
+          "error": "Internal Server Error"
+      }
+      ```
+### Get Bisindo Leaderboard
+Used for retrieves the Bisindo leaderboard.
+
+* Endpoint: `/challenge/leaderboard-bisindo`
+* Method: `GET`
+* Request Header:
+```js
+{
+    `Authorization: Bearer <token>`
+}
+```
+* Response: 
+    - **200 OK**: Returns the Bisindo leaderboard.
+      ```
+      {
+          "users": [
+             {
+                "username": "...",
+                "bisindo_score": ...,
+                "url_photo": "https://storage.googleapis.com/....jpg"
+             },
+          ]
+      }
+      ```
+    - **500 Internal Server Error**: Internal Server Error.
+      ```
+      {
+          "error": "Internal Server Error"
+      }
+      ```
+### Update ASL Score
+Used to updates the ASL score of the currently logged-in user.
+
+* Endpoint: `/challenge/update-asl-score`
+* Method: `PUT`
+* Request Header:
+```js
+{
+    `Authorization: Bearer <token>`
+}
+```
+* Request Body:
+```js
+{
+    "asl_score": "..."
+}
+```
+* Response: 
+    - **200 OK**: Score saved successfully.
+      ```
+      {
+          "message": "...",
+          "new_asl_score": ...
+      }
+      ```
+    - **400 Bad Request**: Score is required.
+      ```
+      {
+          "error": "Score is required"
+      }
+      ```
+    - **401 Unauthorized**: No user logged in.
+
+      ```
+      {
+          "error": "No user logged in"
+      }
+      ```
+    - **500 Internal Server Error**: Internal Server Error.
+      ```
+      {
+          "error": "Internal Server Error"
+      }
+      ```
+
+### Update Bisindo Score
+Used to updates the Bisindo score of the currently logged-in user.
+
+* Endpoint: `/challenge/update-bisindo-score`
+* Method: `PUT`
+* Request Header:
+```js
+{
+    `Authorization: Bearer <token>`
+}
+```
+* Request Body:
+```js
+{
+    "bisindo_score": "..."
+}
+```
+* Response: 
+    - **200 OK**: Score saved successfully.
+      ```
+      {
+          "message": "...",
+          "new_bisindo_score": ...
+      }
+      ```
+    - **400 Bad Request**: Score is required.
+      ```
+      {
+          "error": "Score is required"
+      }
+      ```
+    - **401 Unauthorized**: No user logged in.
+
+      ```
+      {
+          "error": "No user logged in"
+      }
+      ```
+    - **500 Internal Server Error**: Internal Server Error.
+      ```
+      {
+          "error": "Internal Server Error"
+      }
+      ```
